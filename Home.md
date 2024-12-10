@@ -20,7 +20,7 @@ Switches may work intermittently; If tones do not change upon altering of switch
 
 Sound is defined as a wave that travels through a medium such as air. The tone or note that can be perceived depends on the frequency of the wave that describes that specific sound. Humans can only hear a portion of a full range of frequencies. This is limited to a range going from 20 Hz up to 20kHz. For example, figure 1 shows the waveform of C4 note which has a frequency of 261.6Hz, and amplitude of 1, and is using a sine waveform with a range from 0 to 0.01 seconds. On the other hand, the amplitude of the wave describes the loudness or volume of the sound being played. Also, an important aspect of audio that will be included in this project is the Stereo audio. Stereo refers to a 2-channel audio that transmits sound to the left and right ears.
 
-`Figure 1. C4 Note Sine Waveform `
+Figure 1. C4 Note Sine Waveform 
 
 `Audio on the FPGA`
 
@@ -30,7 +30,7 @@ Understanding the mechanics behind sound, a mathematical representation of a sou
 
 Given that notes or tones are waves described by a frequency, a chord is simply the combination of two waves or signals. When two waves meet at a given point the amplitudes describing the signals add, creating a new waveform. This phenomena is what causes two notes to sound like a cord. For example, figure 2 shows the combination of the sine waves describing the frequencies for C4 and D4 notes to form a chord.
 
-`Figure 2. Chord Generation` 
+Figure 2. Chord Generation
 
 `Mixing Signals` 
 
