@@ -14,8 +14,9 @@ An additional feature to this synthesizer project is an automated playing of M83
 This specific board is “Active Low”, meaning an input is equal to 1’b1 in its basic state (i.e. any of the switches SW[9:0] set to their low position or any of the key buttons KEY[3:0] in their unpressed state. Otherwise, the input is equal to 1’b0.
 Switches may work intermittently; If tones do not change upon altering of switches, the intended action should be performed again.
 
-Background Information
-Audio 
+**Background Information**
+
+`Audio`
 Sound is defined as a wave that travels through a medium such as air. The tone or note that can be perceived depends on the frequency of the wave that describes that specific sound. Humans can only hear a portion of a full range of frequencies. This is limited to a range going from 20 Hz up to 20kHz. For example, figure 1 shows the waveform of C4 note which has a frequency of 261.6Hz, and amplitude of 1, and is using a sine waveform with a range from 0 to 0.01 seconds. On the other hand, the amplitude of the wave describes the loudness or volume of the sound being played. Also, an important aspect of audio that will be included in this project is the Stereo audio. Stereo refers to a 2-channel audio that transmits sound to the left and right ears.
 
 Figure 1. C4 Note Sine Waveform 
