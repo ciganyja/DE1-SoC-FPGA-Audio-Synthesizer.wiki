@@ -3,7 +3,7 @@
 ## Audio Synthesizer: DE1-SoC FPGA Board
 ### Written and developed by: Juan Moya and Jack Cigany
 
-Problem Description
+**Problem Description**
 
 In this project, the objective is to use the DE1-SoC FPGA board along with Quartus and Verilog HDL to implement a synthesizer that can play 5C octave notes, 3C octave notes, and two-note chords via the LINE OUT port. The user can use SW [0] to select whether audio is passed through from the MIC IN port, or if the synthesizer system outputs a signal. If no input is connected to the MIC IN port, the user may use the switch as a mute instead. The design allows the user to use SW[1] to select between two waveforms to generate the tones, either a square wave or a sine wave. The project uses an example set of code for the basis of our tone generators, where the user may use switches SW[9:7] to select the frequency of the first tone, and switches SW[6:4] to select the frequency of the second tone. The user may use SW[3] to select which of those two tones is outputted. Should the user want to hear the chord of the first and second tones combined, they may press and hold KEY[3]. To reset the system, the user may press KEY[0].
 
