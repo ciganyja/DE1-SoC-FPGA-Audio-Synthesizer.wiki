@@ -9,7 +9,8 @@ In this project, the objective is to use the DE1-SoC FPGA board along with Quart
 
 An additional feature to this synthesizer project is an automated playing of M83’s Midnight City. Utilizing the synthesizer’s logic, a finite state machine plays the main theme to this song. The user may use SW[2] to choose between the standard synthesizer and the song player. When in the song player configuration, the user may press KEY[1] to start the song.
 
-Notes for DE1-SoC Board
+**Notes for DE1-SoC Board**
+
 This specific board is “Active Low”, meaning an input is equal to 1’b1 in its basic state (i.e. any of the switches SW[9:0] set to their low position or any of the key buttons KEY[3:0] in their unpressed state. Otherwise, the input is equal to 1’b0.
 Switches may work intermittently; If tones do not change upon altering of switches, the intended action should be performed again.
 
