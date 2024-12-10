@@ -66,19 +66,23 @@ In this module, Q holds the number of clock ticks per one phase of the sine wave
 
 The output “Out” is assigned the value of the sine wave phase that the module is currently at (from the sineLUT).
 
+
 _Square Wave Generation (toneSynthSquare)_
 
 In this module, Q holds the number of clock ticks per one entire cycle of the square wave. With Q initialized to a value, the output “Out” is assigned the “high” value of the square wave (32’d10000000). Once Q is decremented by CLOCK_50 to half of its original value, the complimenting square wave value (the negative of the original) is assigned to “Out”.
 
-Chord Generation / Signal Addition
+`Chord Generation / Signal Addition`
+
 In order to combine two individual tones to generate a chord, these tones must be added together. In this system, this task is done within the toneGENSelector module. The variable “combinedTone” is declared as a 32-bit signed register; It is also declared as a wire. “combinedTone” is initialized as the sum of both tones TONE1Out and TONE2Out (the output tones from the toneGenerator instantiations in the module toneGENSelector. 
 
 The input “mixer” is declared to be used as a selector for what kind of output the FPGA sends, either an individual tone or a chord. In a nested-conditional structure, the output “tone” (sent to the audio CODEC) is assigned the value of “combinedTone” if the mixer input is equal to 1’b0. Otherwise, the system checks the input “mode” to determine whether TONE1Out or TONE2Out is outputted individually. In the top-level module where toneGENSelector is instantiated as “topselector” the input “mixer” is assigned to KEY[3].
 
-Song Sample Player - Finite State Machine
+`Song Sample Player - Finite State Machine`
+
 An extra feature of the project is the implementation of an automatic play mode of Midnight City by M83 using base notes and the main melody of the song. To do this a finite state machine was used. Using 32 states to describe both the note of the bass and the melody note were used. To implement timing, the song was analysed and the timing of each melody note was recorded, which came up to 0.3 seconds for F sharp and D, 0.2 seconds for B and 0.4 seconds for C. With these time values, the number of ticks was calculated using the 50MHz clock. With these values, a tick count register was created to update the ticks in every state, and the use that to serve as the condition to move to the next state. With that the selection values 3 bits long for the notes were added to the states to describe the bass and the melody notes. After testing the first working model, we found out that the time selected was too small to notice the change between melody notes, thus we used a delay factor of 3. With that we were able to hear the sequence of notes. This was done by instantiating the toneGenselector top module in the midnight city module. Also, an extra enable input was added to select between manual note playing and cord generation and the automatic song reproduction. This enable signal was hooked up to switch 2 to manually start the finite state machine option. Also, a reset button and a song start signal swerve were added, which were hooked up to KEY0 AND KEY1 respectively to restart the song and to start it given the FSM mode selection. 
 
-Results 
+**Results** 
+
 At the time of completion for this project (12/5/2024), this audio synthesizer system produces the following outputs:
 With switches SW[9:7]
 3’b000 = 131 Hz
@@ -106,20 +110,26 @@ As for the song player (main theme of Midnight City), the song plays fairly accu
 
 Looking back, we have proposed that we could try to further adjust the timing of the notes so that the playback sounds even truer to its real version. As both designers of this project don’t have an immense amount of musical knowledge, we attribute our difficulties in matching the song playback to its original to this fact.
 
-Conclusion 
+**Conclusion** 
+
 The goal of this project was to use the Intel Quartus Prime IDE and the Hardware Description Language of Verilog to design and implement an audio synthesizer on the DE1-SoC FPGA board. This report breaks down the project into smaller sections detailing the operations of many smaller modules and their respective instantiations. These modules work together to take in inputs from the user via the FPGA switches SW[9:0] and the FPGA key buttons KEY[3:0] to generate either a set of square waves or sine waves differing in frequencies. The user may also choose to mix these waves and generate a chord. If the user would rather listen to the main theme of M83’s Midnight City, they are able to do so by flipping a switch and pressing a start key to begin the song playback. By using a set of Audio CODECs, along with modules handling tone and frequency generation, the system is able to process an output signal it creates and effectively output its analog sound through a wired device plugged into the 3.5mm LINE OUT port. 
 
-References / Citations
+**References / Citations**
+
 For most of the top-level module, the Audio CODECs are written to handle how our output “tone” is processed and later output through the LINE OUT port. This module was provided to us by Dr. Peter Jamieson. At the end of the top-level module, the toneGENSelector instantiation is part of the code that is new to the project from us, the designers of the audio synthesizer.
 
 In the provided Audio CODEC module from Dr. Jamieson, a basic toneSynth module for generating a square wave was present, which we later used as inspiration for our toneSynth modules. A basic toneGenerator module was also used as inspiration for our toneGenerator module variations and instantiations.
 
 Audio characteristics and audio perception
+
 https://www.techtarget.com/whatis/definition/audio
+
 Frequencies of the C Major-Scale
+
 https://mixbutton.com/mixing-articles/music-note-to-frequency-chart/
 
 Midnight City - M83 Sheet Music
+
 https://musescore.com/marksprings/scores/6911799
 
 
