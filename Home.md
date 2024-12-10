@@ -1,6 +1,6 @@
 **ECE 287 Final Project Report**
 
-Audio Synthesizer: DE1-SoC FPGA Board\n
+# Audio Synthesizer: DE1-SoC FPGA Board# 
 Written and developed by: Juan Moya and Jack Cigany
 
 Problem Description
