@@ -37,7 +37,8 @@ Figure 2. Chord Generation
 In hardware mixing signals hold the same amplitude addition principle, however the clipping phenomena must be considered when implementing this in the DE1-XX Board. The FPGA board will saturate the sound if the amplitude exceeds 32767, thus the size of the summation can be limited to this number if any summation exceeds it. 
 
 **Design Description** 
-Top Level Module Usage
+
+`Top Level Module Usage`
 The top level module handles all of the I2C communication protocol and CODEC chip implementation by instantiating various Audio Control modules that perform all necessary functions described above for audio generation. There is also an instantiation of the midnight_city_m83 module which takes in the parameters regarding how the module outputs a song playback of Midnight City by M83. If SW[2] is not enabled (its upward position), the system acts as a standard audio synthesizer.
 
 Frequency selection 
