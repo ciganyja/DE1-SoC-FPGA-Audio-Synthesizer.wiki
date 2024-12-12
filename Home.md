@@ -3,7 +3,7 @@
 ## Audio Synthesizer: DE1-SoC FPGA Board
 ### Written and developed by: Juan Moya and Jack Cigany
 
-**Demonstration Link**
+**Demonstration Link: **
 https://youtu.be/OYw-nLKGqbA
 
 
