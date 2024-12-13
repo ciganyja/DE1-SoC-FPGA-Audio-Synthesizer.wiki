@@ -85,6 +85,10 @@ The input “mixer” is declared to be used as a selector for what kind of outp
 
 An extra feature of the project is the implementation of an automatic play mode of Midnight City by M83 using base notes and the main melody of the song. To do this a finite state machine was used. Using 32 states to describe both the note of the bass and the melody note were used. To implement timing, the song was analysed and the timing of each melody note was recorded, which came up to 0.3 seconds for F sharp and D, 0.2 seconds for B and 0.4 seconds for C. With these time values, the number of ticks was calculated using the 50MHz clock. With these values, a tick count register was created to update the ticks in every state, and the use that to serve as the condition to move to the next state. With that the selection values 3 bits long for the notes were added to the states to describe the bass and the melody notes. After testing the first working model, we found out that the time selected was too small to notice the change between melody notes, thus we used a delay factor of 3. With that we were able to hear the sequence of notes. This was done by instantiating the toneGenselector top module in the midnight city module. Also, an extra enable input was added to select between manual note playing and cord generation and the automatic song reproduction. This enable signal was hooked up to switch 2 to manually start the finite state machine option. Also, a reset button and a song start signal swerve were added, which were hooked up to KEY0 AND KEY1 respectively to restart the song and to start it given the FSM mode selection. 
 
+**Song Player Demo: **
+https://youtube.com/shorts/nQjuPQtH2_U?feature=share
+
+
 **Results** 
 
 At the time of completion for this project (12/5/2024), this audio synthesizer system produces the following outputs:
