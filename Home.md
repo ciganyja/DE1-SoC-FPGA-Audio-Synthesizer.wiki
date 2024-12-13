@@ -36,6 +36,7 @@ Understanding the mechanics behind sound, a mathematical representation of a sou
 Given that notes or tones are waves described by a frequency, a chord is simply the combination of two waves or signals. When two waves meet at a given point the amplitudes describing the signals add, creating a new waveform. This phenomena is what causes two notes to sound like a cord. For example, figure 2 shows the combination of the sine waves describing the frequencies for C4 and D4 notes to form a chord.
 
 ![](https://github.com/ciganyja/DE1-SoC-FPGA-Audio-Synthesizer/blob/main/Screenshot%202024-12-13%20120802.png)
+
 Figure 2. Chord Generation
 
 `Mixing Signals` 
