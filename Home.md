@@ -3,7 +3,7 @@
 ## Audio Synthesizer: DE1-SoC FPGA Board
 ### Written and developed by: Juan Moya and Jack Cigany
 
-**Demonstration Link: **
+**Full Working Demonstration Link: **
 https://youtu.be/OYw-nLKGqbA
 
 
@@ -80,6 +80,9 @@ In this module, Q holds the number of clock ticks per one entire cycle of the sq
 In order to combine two individual tones to generate a chord, these tones must be added together. In this system, this task is done within the toneGENSelector module. The variable “combinedTone” is declared as a 32-bit signed register; It is also declared as a wire. “combinedTone” is initialized as the sum of both tones TONE1Out and TONE2Out (the output tones from the toneGenerator instantiations in the module toneGENSelector. 
 
 The input “mixer” is declared to be used as a selector for what kind of output the FPGA sends, either an individual tone or a chord. In a nested-conditional structure, the output “tone” (sent to the audio CODEC) is assigned the value of “combinedTone” if the mixer input is equal to 1’b0. Otherwise, the system checks the input “mode” to determine whether TONE1Out or TONE2Out is outputted individually. In the top-level module where toneGENSelector is instantiated as “topselector” the input “mixer” is assigned to KEY[3].
+
+**Mixer/Chord Generation Demo**
+https://youtube.com/shorts/iUb5XVPnFxE?feature=share
 
 `Song Sample Player - Finite State Machine`
 
